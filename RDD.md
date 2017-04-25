@@ -79,7 +79,7 @@ key_value_power.countByKey()
 ```
 > defaultdict(<type 'int'>, {u'3024823511': 45, u'1642005995': 18, u'3014012355': 35, u'8213733010': 6, u'1642421109': 11, u'8213058220': 8, u'8214294890': 22, u'3020242442': 17, u'3025036419': 1, u'1641457876': 2, u'3018061782': 1, ...
 
-## Average By Key
+## Average by key
 
 The next step is to use combineByKey to compute the sum and count for each key in data. Admittedly, using three lambda-functions as arguments to combineByKey makes the code difficult to read. I will explain each lambda-function in the next section. The result, sumCount, is an RDD where its values are in the form of (label, (sum, count)).
 
