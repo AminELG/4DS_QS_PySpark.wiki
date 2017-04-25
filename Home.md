@@ -1,0 +1,3 @@
+# Spark Python in Zeppelin Notebook
+
+This is a collection of Zeppelin notebook intended to train the reader on different Apache Spark concepts, from basic to advanced, by using the Python language.
