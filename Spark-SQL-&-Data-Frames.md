@@ -35,7 +35,7 @@ car_data = car_data.map(lambda p: Row(
 )
 
 car_data = sqlContext.createDataFrame(car_data)
-car_data.registerTempTable("car_data")
+car_data.registerTempTable("cars")
 
 car_data.printSchema()
 ```
