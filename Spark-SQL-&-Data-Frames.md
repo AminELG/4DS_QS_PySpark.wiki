@@ -161,8 +161,43 @@ users_car.select('car_id','users').collect()
  Row(car_id=1640179146, users=[u'bdsr1', u'coharley', u'court_carreker', u'hartmuto', u'photosflasher', u'richardgz', u'rkq', u'robdennis@www.com', u'treasureprincess'])]
 ```
 
-## 
+## UDF Function without SQL : Create a new column by applying a function 
 
+You can define UDF as named functions and insert them into a chain of operators without using SQL. The contrived example below shows how we would define and use a UDF directly in the code.
 
+```
+%livy.pyspark
 
+fsign = udf(lambda x: 0 if x<1 else 1, IntegerType())
+new_car_data = car_data.withColumn('ratio_wp_categ',fsign(car_data['ratio_wp']))
+new_car_data.show()
+```
+
+```
++---------+----------+--------+------+-----+--------+--------------+-------+-------+--------------+
+|car_categ|    car_id|car_name|p_curr|p_max|ratio_wp|          user|varnum1|varnum2|ratio_wp_categ|
++---------+----------+--------+------+-----+--------+--------------+-------+-------+--------------+
+|        3|8213034705|  Megane|  95.0|117.5|2.927373|      jake7870|    0.0|   95.0|             1|
+|        3|8213034705|  Megane| 115.0|117.5|2.943484| davidbresler2|    1.0|   95.0|             1|
+|        3|8213034705|  Megane| 100.0|117.5|2.951285|gladimacowgirl|   58.0|   95.0|             1|
+|        3|8213034705|  Megane| 117.5|117.5|2.998947|       daysrus|   10.0|   95.0|             1|
+|        3|8213060420|  Megane|   2.0|120.0|0.065266|    donnie4814|    5.0|    1.0|             0|
+|        3|8213060420|  Megane| 15.25|120.0|0.123218|   myreeceyboy|   52.0|    1.0|             0|
+|        3|8213060420|  Megane|   3.0|120.0|0.186539|  parakeet2004|    5.0|    1.0|             0|
+|        3|8213060420|  Megane|  10.0|120.0| 0.18669|  parakeet2004|    5.0|    1.0|             0|
+|        3|8213060420|  Megane| 24.99|120.0|0.187049|  parakeet2004|    5.0|    1.0|             0|
+|        3|8213060420|  Megane|  20.0|120.0|0.249491| bluebubbles_1|   25.0|    1.0|             0|
+|        3|8213060420|  Megane|  22.0|120.0| 0.24956| bluebubbles_1|   25.0|    1.0|             0|
+|        3|8213060420|  Megane|  24.0|120.0|0.249653| bluebubbles_1|   25.0|    1.0|             0|
+|        3|8213060420|  Megane|  26.0|120.0|0.249757| bluebubbles_1|   25.0|    1.0|             0|
+|        3|8213060420|  Megane|  80.0|120.0| 0.59059|        sa4741|    3.0|    1.0|             0|
+|        3|8213060420|  Megane|  75.0|120.0|0.657384|     jhnsn2273|   51.0|    1.0|             0|
+|        3|8213060420|  Megane|  85.0|120.0|0.657917|     jhnsn2273|   51.0|    1.0|             0|
+|        3|8213060420|  Megane|  83.0|120.0|0.816447|        sa4741|    3.0|    1.0|             0|
+|        3|8213060420|  Megane| 100.0|120.0|1.005903|        sa4741|    3.0|    1.0|             1|
+|        3|8213060420|  Megane| 100.0|120.0|1.012697|     jhnsn2273|   51.0|    1.0|             1|
+|        3|8213060420|  Megane| 110.0|120.0|1.013056|     jhnsn2273|   51.0|    1.0|             1|
++---------+----------+--------+------+-----+--------+--------------+-------+-------+--------------+
+only showing top 20 rows
+```
 
