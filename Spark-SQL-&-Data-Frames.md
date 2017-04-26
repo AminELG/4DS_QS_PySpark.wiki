@@ -161,7 +161,7 @@ users_car.select('car_id','users').collect()
  Row(car_id=1640179146, users=[u'bdsr1', u'coharley', u'court_carreker', u'hartmuto', u'photosflasher', u'richardgz', u'rkq', u'robdennis@www.com', u'treasureprincess'])]
 ```
 
-## UDF Function without SQL : Create a new column by applying a function 
+## UDF Function : Create a new column by applying a function 
 
 You can define UDF as named functions and insert them into a chain of operators without using SQL. The contrived example below shows how we would define and use a UDF directly in the code.
 
