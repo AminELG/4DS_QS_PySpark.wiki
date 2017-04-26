@@ -18,7 +18,10 @@ car_data = sc.textFile(path)
 
 car_data.count()
 ```
-> 10654
+
+``` 
+10654
+```
 
 ## Print the few first lines
 
@@ -27,7 +30,9 @@ car_data.count()
 
 car_data.take(5)
 ```
-> [u'8213034705;95;2.927373;jake7870;0;95;117.5;Megane;3', u'8213034705;115;2.943484;davidbresler2;1;95;117.5;Megane;3', u'8213034705;100;2.951285;gladimacowgirl;58;95;117.5;Megane;3', u'8213034705;117.5;2.998947;daysrus;10;95;117.5;Megane;3', u'8213060420;2;0.065266;donnie4814;5;1;120;Megane;3']
+```
+[u'8213034705;95;2.927373;jake7870;0;95;117.5;Megane;3', u'8213034705;115;2.943484;davidbresler2;1;95;117.5;Megane;3', u'8213034705;100;2.951285;gladimacowgirl;58;95;117.5;Megane;3', u'8213034705;117.5;2.998947;daysrus;10;95;117.5;Megane;3', u'8213060420;2;0.065266;donnie4814;5;1;120;Megane;3']
+```
 
 ## Filter transformation
 
@@ -39,7 +44,10 @@ This transformation can be applied to RDDs in order to keep just elements that s
 megane_car_data = car_data.filter(lambda x: 'Megane' in x)
 megane_car_data.count()
 ```
-> 2784
+
+```
+2784
+```
 
 ## Map transformation
 
@@ -57,6 +65,54 @@ csv_car_data = car_data.map(lambda x: x.split(";"))
 So far we have used the actions count and take. Another basic action we need to learn is collect. Basically it will get all the elements in the RDD into memory for us to work with them. For this reason it has to be used with care, specially when working with large RDDs.
 An example using our csv_car_data.
 
+```
+[[u'8213034705',
+  u'95',
+  u'2.927373',
+  u'jake7870',
+  u'0',
+  u'95',
+  u'117.5',
+  u'Megane',
+  u'3'],
+ [u'8213034705',
+  u'115',
+  u'2.943484',
+  u'davidbresler2',
+  u'1',
+  u'95',
+  u'117.5',
+  u'Megane',
+  u'3'],
+ [u'8213034705',
+  u'100',
+  u'2.951285',
+  u'gladimacowgirl',
+  u'58',
+  u'95',
+  u'117.5',
+  u'Megane',
+  u'3'],
+ [u'8213034705',
+  u'117.5',
+  u'2.998947',
+  u'daysrus',
+  u'10',
+  u'95',
+  u'117.5',
+  u'Megane',
+  u'3'],
+ [u'8213060420',
+  u'2',
+  u'0.065266',
+  u'donnie4814',
+  u'5',
+  u'1',
+  u'120',
+  u'Megane',
+  u'3'],
+```
+
 ## Creating a pair RDD with key/value
 
 We create key/value pair RDDs by applying a function using map to the original data. This function returns the corresponding pair for a given RDD element. We can proceed as follows.
@@ -68,7 +124,28 @@ key_value_power = csv_car_data.map(lambda x: (x[0],float(x[6])))
 power_by_key = key_value_power.reduceByKey(lambda x, y: x + y)
 power_by_key.collect()
 ```
-> [(u'8215000309', 3825.0), (u'1645989170', 3080.0), (u'1641628327', 13263.460000000001), (u'8214435010', 4287.5), (u'3020454530', 4777.5), (u'8214864036', 2695.0), (u'3015467305', 6825.0), (u'3019119068', 1000.0), ...
+
+```
+[(u'8215000309', 3825.0),
+ (u'1645989170', 3080.0),
+ (u'1641628327', 13263.460000000001),
+ (u'8214435010', 4287.5),
+ (u'3020454530', 4777.5),
+ (u'8214864036', 2695.0),
+ (u'3015467305', 6825.0),
+ (u'3019119068', 1000.0),
+ (u'3017457773', 3502.0),
+ (u'8212969221', 931.0),
+ (u'8212883411', 2115.0),
+ (u'3019342231', 5408.790000000004),
+ (u'8214330322', 4817.5),
+ (u'3023754303', 485.0),
+ (u'8213733010', 492.0),
+ (u'3024121735', 240.0),
+ (u'3022878518', 4417.5),
+ (u'8212989463', 255.0),
+ (u'3023962700', 5924.749999999996), ...
+```
 
 ## Number of values by key
 
@@ -77,7 +154,10 @@ power_by_key.collect()
 
 key_value_power.countByKey()
 ```
-> defaultdict(<type 'int'>, {u'3024823511': 45, u'1642005995': 18, u'3014012355': 35, u'8213733010': 6, u'1642421109': 11, u'8213058220': 8, u'8214294890': 22, u'3020242442': 17, u'3025036419': 1, u'1641457876': 2, u'3018061782': 1, ...
+
+```
+defaultdict(<type 'int'>, {u'3024823511': 45, u'1642005995': 18, u'3014012355': 35, u'8213733010': 6, u'1642421109': 11, u'8213058220': 8, u'8214294890': 22, u'3020242442': 17, u'3025036419': 1, u'1641457876': 2, u'3018061782': 1, ...
+```
 
 ## Average by key
 
@@ -100,4 +180,7 @@ average_by_key = sum_counts.map(lambda (key, (value_sum, count)): (key, value_su
 
 print("{0}".format(average_by_key.collectAsMap()))
 ```
-> {u'3024823511': 237.5, u'3016429446': 193.0, u'3014012355': 240.0, u'8213733010': 82.0, u'1642421109': 305.0, u'8213058220': 112.5, u'8214294890': 204.5, u'3020242442': 270.0, u'3025036419': 175.0, u'1641457876': 370.0, ...
+
+```
+{u'3024823511': 237.5, u'3016429446': 193.0, u'3014012355': 240.0, u'8213733010': 82.0, u'1642421109': 305.0, u'8213058220': 112.5, u'8214294890': 204.5, u'3020242442': 270.0, u'3025036419': 175.0, u'1641457876': 370.0, ...
+```
