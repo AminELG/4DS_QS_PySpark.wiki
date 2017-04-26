@@ -66,6 +66,13 @@ So far we have used the actions count and take. Another basic action we need to 
 An example using our csv_car_data.
 
 ```
+%livy.pyspark
+
+csv_car_data.collect()
+
+```
+
+```
 [[u'8213034705',
   u'95',
   u'2.927373',
