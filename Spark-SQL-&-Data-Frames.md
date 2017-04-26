@@ -26,26 +26,28 @@ car_data = car_data.map(lambda p: Row(
     p_curr=float(p[1]),
     ratio_wp=float(p[2]),
     user=p[3],
-    numvar1=float(p[4]),
-    numvar2=float(p[5]),
+    varnum1=float(p[4]),
+    varnum2=float(p[5]),
     p_max=float(p[6]),
     car_name=p[7],
-    cat=int(p[8])
+    car_categ=int(p[8])
     )
 )
 
 car_data = sqlContext.createDataFrame(car_data)
 car_data.registerTempTable("cars")
 
+# We can easily have a look at our data frame schema using printSchema
 car_data.printSchema()
 ```
 > root
- |-- c_3: string (nullable = true)   
- |-- c_4: string (nullable = true) 
- |-- car_id: long (nullable = true) 
- |-- car_name: string (nullable = true) 
- |-- cat: long (nullable = true) 
- |-- p_curr: double (nullable = true) 
- |-- p_max: string (nullable = true) 
- |-- ratio_wp: double (nullable = true) 
- |-- user: string (nullable = true) 
+ |-- car_categ: long (nullable = true)
+ |-- car_id: long (nullable = true)
+ |-- car_name: string (nullable = true)
+ |-- p_curr: double (nullable = true)
+ |-- p_max: double (nullable = true)
+ |-- ratio_wp: double (nullable = true)
+ |-- user: string (nullable = true)
+ |-- varnum1: double (nullable = true)
+ |-- varnum2: double (nullable = true)
+
