@@ -4,4 +4,4 @@ This is a collection of Zeppelin notebook intended to train the reader on differ
 
 
 1. [RDD](https://github.com/AminELG/4DS_QS/wiki/RDD)
-2. [Spark SQL & Data Frames](https://github.com/AminELG/4DS_QS/wiki/Spark-SQL-%26-Data-Frames/_edit)
+2. [Spark SQL & Data Frames](https://github.com/AminELG/4DS_QS/wiki/Spark-SQL-&-Data-Frames)
