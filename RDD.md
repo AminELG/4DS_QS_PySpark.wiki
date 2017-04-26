@@ -7,7 +7,7 @@ In this notebook we will introduce two different ways of getting data into the b
 ```
 %livy.pyspark
 
-path = "/user/p087194/MyData/CarData/CarData.csv"
+path = "/tmp/Data.csv"
 car_data = sc.textFile(path) 
 ```
 
