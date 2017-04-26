@@ -34,31 +34,36 @@ car_data = car_data.map(lambda p: Row(
     )
 )
 
+
 car_data = sqlContext.createDataFrame(car_data)
+
+// We need to register DataFrame as table to apply SQL queries
 car_data.registerTempTable("cars")
 
-# We can easily have a look at our data frame schema using printSchema
+// We can easily have a look at our data frame schema using printSchema
 car_data.printSchema()
 ```
 > root
- |-- car_categ: long (nullable = true)
- |-- car_id: long (nullable = true)
- |-- car_name: string (nullable = true)
- |-- p_curr: double (nullable = true)
- |-- p_max: double (nullable = true)
- |-- ratio_wp: double (nullable = true)
- |-- user: string (nullable = true)
- |-- varnum1: double (nullable = true)
- |-- varnum2: double (nullable = true)
+ > |-- car_categ: long (nullable = true)
+ > |-- car_id: long (nullable = true)
+ > |-- car_name: string (nullable = true)
+ > |-- p_curr: double (nullable = true)
+ > |-- p_max: double (nullable = true)
+ > |-- ratio_wp: double (nullable = true)
+ > |-- user: string (nullable = true)
+ > |-- varnum1: double (nullable = true)
+ > |-- varnum2: double (nullable = true)
 
 ## Descriptive statistics
+
+describe operation is use to calculate the summary statistics of numerical column(s) in DataFrame.
 
 ```
 %livy
 
 car_data.describe('p_curr','p_max','ratio_wp','varnum1','varnum2').show()
 ```
-> 
+>
 +-------+------------------+------------------+------------------+-----------------+------------------+
 |summary|            p_curr|             p_max|          ratio_wp|          varnum1|           varnum2|
 +-------+------------------+------------------+------------------+-----------------+------------------+
@@ -68,3 +73,33 @@ car_data.describe('p_curr','p_max','ratio_wp','varnum1','varnum2').show()
 |    min|              0.01|              26.0|           5.67E-4|             -4.0|              0.01|
 |    max|            5400.0|            5400.0|           6.99999|           3140.0|            5000.0|
 +-------+------------------+------------------+------------------+-----------------+------------------+
+
+## SQL Queries : Create a list of users by car identity
+
+```
+%livy.pyspark
+
+// Select user by car_id
+user_car = sqlContext.sql("""
+    SELECT car_id,user FROM cars GROUP BY car_id,user ORDER BY car_id,user 
+""")
+
+user_car.registerTempTable("user_car")
+
+// Select list of users by car_id
+users_car = sqlContext.sql("""
+SELECT first(car_id) as car_id, collect_list(user) as users FROM user_car GROUP BY car_id ORDER BY car_id 
+""")
+
+// Print the list of users by car identity
+users_car.show()
+
+```
+> +----------+--------------------+
+|    car_id|               users|
++----------+--------------------+
+|1638843936|[carloss8055, doc...|
+|1638844284|[dre_313@yahoo.co...|
+|1638844464|[19750926o, adamm...|
+|1638844729|[k.s.cohen@verizo...|
+
