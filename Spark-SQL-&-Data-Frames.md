@@ -7,7 +7,7 @@ This notebook will introduce Spark capabilities to deal with data in a structure
 ```
 %livy.pyspark
 
-path = "/user/p087194/MyData/CarData/CarData.csv"
+path = "/tmp/CarData.csv"
 car_data = sc.textFile(path)  
 ```
 
