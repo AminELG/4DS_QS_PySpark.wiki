@@ -6,4 +6,4 @@ This is a collection of Zeppelin notebooks intended to train the reader on diffe
 
 1. [RDD](https://github.com/AminELG/4DS_QS/wiki/RDD)
 2. [Spark SQL & Data Frames](https://github.com/AminELG/4DS_QS/wiki/Spark-SQL-&-Data-Frames)
-3. [Basic Statistics & Exploratory Data Analysis](https://github.com/AminELG/4DS_QS_PySpark/wiki/3.-MLlib:-Basic-Statistics-&-Exploratory-Data-Analysis)
+3. [MLlib Basic Statistics & Exploratory Data Analysis](https://github.com/AminELG/4DS_QS_PySpark/wiki/3.-MLlib:-Basic-Statistics-&-Exploratory-Data-Analysis)
