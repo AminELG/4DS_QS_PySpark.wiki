@@ -1,3 +1,8 @@
 ### Created by @AminELG
 
-## Welcome to the 4DS_QS_PySpark wiki!
+## Welcome to PySpark in Zeppelin Notebooks
+
+This is a collection of Zeppelin notebooks intended to train the reader on different Apache Spark concepts, from basic to advanced, by using the Python language.
+
+1. [RDD](https://github.com/AminELG/4DS_QS/wiki/RDD)
+2. [Spark SQL & Data Frames](https://github.com/AminELG/4DS_QS/wiki/Spark-SQL-&-Data-Frames)
