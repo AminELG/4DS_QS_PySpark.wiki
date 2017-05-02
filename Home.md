@@ -1,8 +1,8 @@
 ### Created by @AminELG
 
-## Welcome to PySpark in Zeppelin Notebooks
+## Welcome to PySpark in Notebooks
 
-This is a collection of Zeppelin notebooks intended to train the reader on different Apache Spark concepts, from basic to advanced, by using the Python language.
+This is a collection of notebooks intended to train the reader on different Apache Spark concepts, from basic to advanced, by using the Python language.
 
 ### Database
 
