@@ -8,6 +8,8 @@ This is a collection of Zeppelin notebooks intended to train the reader on diffe
 
 Since 2001, ADEME has acquired all the data from the Motor Vehicle Technical Union (UTAC) and the UTAC Cycle (responsible for the approval of vehicles before their sale) in agreement with the Ministry of Sustainable Development.
 
+On the OpenDataSoft website (https://public.opendatasoft.com/explore/dataset/vehicules-commercialises/export/), you can export the data in flat file formats : csv / json / Excel.
+
 For each vehicle the original data (transmitted by the Utac) are the following:
 - Fuel consumption
 - Emissions of carbon dioxide (CO2)
